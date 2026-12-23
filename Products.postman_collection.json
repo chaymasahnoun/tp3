@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "af955fa5-0684-468f-ba94-c8db84258e4d",
+    "name": "2.Products",
+    "schema": "https://getpostman.com",
+    "_exporter_id": "60752451",
+    "_collection_link": "https://postman.co"
+  },
+  "item": [
+    {
+      "name": "Get all products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "",
+              "",
+              "// Fonction pour vérifier la structure de l'objet",
+              "function checkStructure(obj, template) {",
+              "// Vérifie que chaque clé du template est présente dans l'objet",
+              "for (var key in template) {",
+              "if (!(key in obj)) {",
+              "return false;",
+              "}",
+              "// Si la valeur dans le template est un objet (non tableau), vérifie récursivement",
+              "if (typeof template[key] === 'object' && !Array.isArray(template[key])) {",
+              "if (!checkStructure(obj[key], template[key])) {",
+              "return false;",
+              "}",
+              "}",
+              "// Si la valeur dans le template est un tableau, vérifie que c'est aussi un tableau dansl'objet",
+              "else if (Array.isArray(template[key])) {",
+              "if (!Array.isArray(obj[key])) {",
+              "return false;",
+              "}",
+              "// Optionnel : vérifie la structure des objets dans le tableau si nécessaire",
+              "for (let i = 0; i < template[key].length; i++) {",
+              "",
+              "if (typeof template[key][i] === 'object' && !checkStructure(obj[key][i],",
+              "",
+              "template[key][i])) {",
+              "return false;",
+              "}",
+              "}",
+              "",
+              "}",
+              "// Sinon, vérifie que les types correspondent",
+              "else {",
+              "if (typeof obj[key] !== typeof template[key]) {",
+              "return false;",
+              "}",
+              "}",
+              "}",
+              "// Vérifie qu'il n'y a pas de clés supplémentaires dans l'objet par rapport au template",
+              "for (var key in obj) {",
+              "if (!(key in template)) {",
+              "return false;",
+              "}",
+              "}",
+              "return true;",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/{{Endpoint_product}}?limit=5",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Endpoint_product}}"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a single product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/{{Endpoint_product}}/1?select=title,description,price",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Endpoint_product}}",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "title,description,price"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add a new product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"BMW Pencil\",\r\n     \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\r\n     \"category\": \"beauty\",\r\n     \"price\": 20\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/{{Endpoint_product}}/add",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Endpoint_product}}",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a product",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"iPhone Galaxy +1\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/{{Endpoint_product}}/1",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Endpoint_product}}",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/products/1",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/products/search?q=phone",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "phone"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Limit and skip products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/products?limit=10&skip=10&select=title,price",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "skip",
+              "value": "10"
+            },
+            {
+              "key": "select",
+              "value": "title,price"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sort products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/products?sortBy=title&order=asc",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "sortBy",
+              "value": "title"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all products categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/products/categories",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "products",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "Endpoint_product",
+      "value": "products"
+    }
+  ]
+}

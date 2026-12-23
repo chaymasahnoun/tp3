@@ -1,0 +1,27 @@
+{
+	"id": "2b79bd79-960b-482c-8f53-8616657822f7",
+	"values": [
+		{
+			"key": "Check_structure",
+			"value": "//Fonction pour vérifier la structure de l'objet\nfunction checkStructure(obj, expectedKeys) {\n  pm.test(\"La structure de l'objet est valide\", function () {\n    pm.expect(obj).to.be.an('object');\n    expectedKeys.forEach(function(key) {\n      pm.expect(obj).to.have.property(key);\n    });\n  });\n}",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_string",
+			"value": "pm.test(\"Le nom est une chaîne de caractères\", function () {\n  const jsonData = pm.response.json();\n  pm.expect(jsonData.name).to.be.a('string');\n  pm.expect(jsonData.name).to.not.be.empty;\n});",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_number",
+			"value": "pm.test(\"L'âge est un entier\", function () {\n  const jsonData = pm.response.json();\n  pm.expect(jsonData.age).to.be.a('number');\n  pm.expect(Number.isInteger(jsonData.age)).to.be.true;\n});",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "DummyJson Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-12-23T19:22:00.696Z",
+	"_postman_exported_using": "Postman/12.41.7"
+}
